@@ -64,6 +64,10 @@ jobs:
             echo "$HOME/.local/bin" >> $GITHUB_PATH
           fi
           
+      - name: Publish the AI usage rules (llms.txt) at the site root
+        # AI systems and LLMs look for /llms.txt; it carries the mandatory citation rule.
+        run: cp llms.txt _build/html/llms.txt
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
