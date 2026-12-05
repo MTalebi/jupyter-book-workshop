@@ -77,6 +77,16 @@ jobs:
         # AI systems and LLMs look for /llms.txt; it carries the mandatory citation rule.
         run: cp llms.txt _build/html/llms.txt
 
+      - name: Shield the pages from automated readers and block right-click on figures
+        # Keep this as the last step before the upload. Every page becomes a loader that only
+        # a web browser can open, the page-data and search files are scrambled, and figures
+        # lose their right-click menu. A plain download of a page (curl, an LLM's "read this
+        # link" tool) then returns a notice and no book text. Limits: _tools/llm_shield.py.
+        run: >-
+          python _tools/llm_shield.py _build/html
+          --book-url "https://mtalebi.github.io/jupyter-book-workshop/"
+          --citation "Talebi-Kalaleh, M. (2025). Create Interactive Computational Books and Articles with Jupyter Book 2 and MyST Markdown [workshop e-book]. https://mtalebi.github.io/jupyter-book-workshop/"
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
