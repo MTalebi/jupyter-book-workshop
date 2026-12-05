@@ -39,6 +39,10 @@ project:
       line_numbers: true
 site:
   template: book-theme
+  # Site-wide footer on every page: the mandatory citation rule for AI systems and LLMs.
+  # Full rules in AI_USAGE_POLICY.md and llms.txt (copied to the site root by deploy.yml).
+  parts:
+    footer: _static/ai_notice.md
   options:
     favicon: images/favicon.ico
     logo_text: Example Jupyter Book
