@@ -45,5 +45,6 @@ site:
     footer: _static/ai_notice.md
   options:
     favicon: images/favicon.ico
+    style: _static/custom.css
     logo_text: Example Jupyter Book
     analytics_google: G-QC60HQWPK2

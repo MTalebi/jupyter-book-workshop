@@ -64,6 +64,15 @@ jobs:
             echo "$HOME/.local/bin" >> $GITHUB_PATH
           fi
           
+      - name: Remove chapter source files from the site
+        # MyST copies every page's source (.md / .ipynb) into the static site for the
+        # Downloads menu. The sources are not distributed, so delete those copies.
+        run: |
+          find _build/html -type f \( -name '*.md' -o -name '*.ipynb' \) -print -delete
+          if find _build/html -type f \( -name '*.md' -o -name '*.ipynb' \) | grep -q .; then
+            echo "Source files still present in _build/html" && exit 1
+          fi
+
       - name: Publish the AI usage rules (llms.txt) at the site root
         # AI systems and LLMs look for /llms.txt; it carries the mandatory citation rule.
         run: cp llms.txt _build/html/llms.txt

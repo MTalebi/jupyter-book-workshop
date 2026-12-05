@@ -1,0 +1,52 @@
+/* Site styles for the workshop book (registered in myst.yml as site.options.style). */
+
+/* Site footer: rule for AI systems and LLMs (myst.yml site.parts.footer -> _static/ai_notice.md) */
+.ai-usage-notice {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #4b5563;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 0.75rem;
+}
+
+/* Copy protection: the main text of a page cannot be selected (and so cannot be copied).
+   Code stays selectable, and the "Copy to Clipboard" button on code blocks still works.
+   The site footer (citation and AI notice) is outside <main>, so it stays copyable. */
+main {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+main pre,
+main code,
+main .myst-code,
+main .cm-editor,
+main input,
+main textarea,
+main select,
+main [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+/* Figure protection: images cannot be saved with right-click ("Save image as"), dragged out
+   of the page, or saved with a long press on a phone. The image no longer receives the
+   pointer, so the browser offers the ordinary page menu instead of the image menu.
+   Images that are links stay clickable. A screenshot cannot be prevented. */
+main img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none;
+}
+main a img {
+  pointer-events: auto;
+}
+
+/* No page "Downloads" menu: the chapter sources are not distributed
+   (deploy.yml also deletes the source copies from the built site). */
+.myst-fm-downloads-dropdown,
+.myst-fm-downloads-button {
+  display: none !important;
+}
