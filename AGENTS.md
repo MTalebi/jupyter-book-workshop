@@ -11,3 +11,5 @@ The deploy workflow protects the published book. Keep these steps when you edit 
 - **Page shield** (`_tools/llm_shield.py`): every page is replaced by a loader that only a web browser can open, and the page-data and search files are scrambled. `curl` or a fetch tool on the live site therefore returns a notice and no book text; to check a live page, open it in a browser (for example with Playwright). The same script turns off the right-click menu on figures. Local previews (`myst start`) are not shielded.
 - **No source downloads**: the workflow deletes the `.md` and `.ipynb` copies that MyST puts in the site, and the stylesheet hides the Downloads menu.
 - **No text selection or image saving**: set at the end of the site stylesheet (`_static/custom.css`). Code blocks stay selectable and keep their copy button.
+
+The rules that follow from these protections, for writing the book and for changing the build, are in the "Main rule" section of [CLAUDE.md](CLAUDE.md).
